@@ -1,8 +1,8 @@
 # Implementation Plan: Website Deteksi Gestur "Tutup Mulut + Hompimpa"
 
-Website yang mendeteksi gestur pengguna melalui webcam:
-- **Tangan kiri** menutup bibir
-- **Tangan kanan** melakukan gerakan hompimpa (telapak bolak-balik atas–bawah)
+Website yang mendeteksi 2 gestur pengguna melalui webcam (**hand-agnostic** — tidak peduli kiri/kanan, yang penting kedua gestur dilakukan):
+- Salah satu tangan **menutup bibir** dengan telapak menghadap wajah
+- Tangan **lainnya** melakukan gerakan **hompimpa** (telapak vertikal seperti hendak bersalaman, diayun cepat kanan-kiri seperti menampar)
 
 Saat kedua gestur terdeteksi bersamaan → menampilkan GIF/video. Saat salah satu gestur hilang → media disembunyikan.
 
