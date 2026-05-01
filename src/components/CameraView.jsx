@@ -6,12 +6,11 @@ import { useGestureState } from '../hooks/useGestureState.js';
 import { drawDebug } from '../utils/drawLandmarks.js';
 import { MIRROR_VIDEO } from '../utils/constants.js';
 import PermissionGate from './PermissionGate.jsx';
-import ReactionMedia from './ReactionMedia.jsx';
 import DebugPanel from './DebugPanel.jsx';
 
 const isDev = import.meta.env.DEV;
 
-export default function CameraView() {
+export default function CameraView({ onActiveChange }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const camera = useCamera(videoRef);
@@ -24,6 +23,12 @@ export default function CameraView() {
     mediapipe,
     onUpdate: gestureState.update,
   });
+
+  const active = gestureState.state === 'BOTH_ACTIVE';
+
+  useEffect(() => {
+    onActiveChange?.(active);
+  }, [active, onActiveChange]);
 
   const onVideoLoaded = useCallback(() => {
     const v = videoRef.current;
@@ -42,8 +47,6 @@ export default function CameraView() {
     if (!ctx) return;
     drawDebug(ctx, debug, c.width, c.height);
   }, [debug, showDebug]);
-
-  const active = gestureState.state === 'BOTH_ACTIVE';
 
   // Video harus selalu di-mount agar ref tersedia untuk useCamera.
   // Permission overlay ditampilkan di atas saat status belum ready.
@@ -65,8 +68,6 @@ export default function CameraView() {
           style={{ transform: MIRROR_VIDEO ? 'scaleX(-1)' : 'none' }}
         />
       )}
-
-      <ReactionMedia active={active} />
 
       {camera.status !== 'ready' && (
         <div className="absolute inset-0 z-40 bg-black/80">
