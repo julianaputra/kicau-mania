@@ -3,16 +3,18 @@ import {
   getLipCenter,
   getLipBoundingBox,
   getPalmCenter,
-  getHandBoundingBox,
-  bboxOverlap,
   iterHands,
 } from './geometry.js';
 import { MOUTH_COVER_THRESHOLD, LIP_BBOX_PAD } from '../utils/constants.js';
 
 /**
- * Versi paling longgar.
- * Trigger jika tangan dekat ke mulut (jarak < threshold) ATAU bbox tangan
- * menyentuh area bibir yang sudah di-pad besar.
+ * Trigger jika palm center benar-benar berada di atas area bibir.
+ * Pakai 2 syarat AND:
+ * 1. Palm center ada DI DALAM padded lip bbox (containment, bukan overlap)
+ * 2. Jarak palm-center → lip-center < threshold (extra safety)
+ *
+ * Tangan yang dekat wajah tapi tidak menutup mulut tidak akan trigger
+ * karena palm center tidak akan masuk ke area kecil bibir.
  */
 export function findMouthCoveringHand(faceResult, handResult) {
   const lipCenter = getLipCenter(faceResult);
@@ -27,14 +29,20 @@ export function findMouthCoveringHand(faceResult, handResult) {
   };
 
   for (const hand of iterHands(handResult)) {
-    const palmCenter = getPalmCenter(hand.landmarks);
-    const dist = distance2D(palmCenter, lipCenter);
-    const handBox = getHandBoundingBox(hand.landmarks);
+    const palm = getPalmCenter(hand.landmarks);
 
-    // Pakai OR — salah satu condition true sudah cukup
-    if (dist < MOUTH_COVER_THRESHOLD || bboxOverlap(handBox, paddedLipBox)) {
-      return hand;
-    }
+    // Syarat 1: palm center di dalam area bibir (di-pad sedikit)
+    const insideBox =
+      palm.x >= paddedLipBox.minX &&
+      palm.x <= paddedLipBox.maxX &&
+      palm.y >= paddedLipBox.minY &&
+      palm.y <= paddedLipBox.maxY;
+    if (!insideBox) continue;
+
+    // Syarat 2: jarak palm ke lip center cukup dekat
+    if (distance2D(palm, lipCenter) >= MOUTH_COVER_THRESHOLD) continue;
+
+    return hand;
   }
   return null;
 }

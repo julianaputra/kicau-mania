@@ -49,8 +49,8 @@ Threshold deteksi ada di `src/utils/constants.js`:
 
 | Constant | Default | Fungsi |
 |---|---|---|
-| `MOUTH_COVER_THRESHOLD` | `0.22` | Jarak max telapak ke bibir (ternormalisasi) |
-| `LIP_BBOX_PAD` | `0.10` | Padding bbox bibir untuk overlap test |
+| `MOUTH_COVER_THRESHOLD` | `0.07` | Jarak max palm-center → lip-center |
+| `LIP_BBOX_PAD` | `0.03` | Padding bbox bibir untuk containment test |
 | `HOMPIMPA_WINDOW_MS` | `1200` | Window deteksi gerakan |
 | `HOMPIMPA_MIN_RANGE` | `0.07` | Min rentang horizontal (7% lebar frame) |
 | `HOMPIMPA_MIN_VELOCITY` | `0.13` | Min kecepatan rata-rata berdasarkan path length |

@@ -98,7 +98,7 @@ export default function CameraView({ onActiveChange, active }) {
         {ready && !active && (
           <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center px-4 md:bottom-6">
             <div className="rounded-full bg-black/50 px-4 py-2 text-center text-xs text-white/80 backdrop-blur md:text-sm">
-              Tutup mulut + ayun tangan kiri-kanan
+              Tutup mulut & hidung + ayun tangan kiri-kanan
             </div>
           </div>
         )}
