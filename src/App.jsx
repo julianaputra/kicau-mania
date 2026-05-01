@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import CameraView from './components/CameraView.jsx';
-import ReactionColumn from './components/ReactionColumn.jsx';
+import ReactionGrid from './components/ReactionGrid.jsx';
 import { useReactionAudio } from './hooks/useReactionAudio.js';
 
 export default function App() {
@@ -8,12 +8,19 @@ export default function App() {
   useReactionAudio(active);
 
   return (
-    <main className="grid h-screen max-h-screen w-screen grid-cols-[1fr_2fr_1fr] overflow-hidden bg-black">
-      <ReactionColumn active={active} />
+    <main
+      className="
+        grid h-screen max-h-screen w-screen overflow-hidden
+        bg-gradient-to-br from-zinc-950 via-black to-zinc-900
+        grid-cols-1 grid-rows-[1fr_3fr_1fr]
+        md:grid-cols-[1fr_2fr_1fr] md:grid-rows-1
+      "
+    >
+      <ReactionGrid active={active} position="start" />
       <div className="relative h-full w-full overflow-hidden">
-        <CameraView onActiveChange={setActive} />
+        <CameraView onActiveChange={setActive} active={active} />
       </div>
-      <ReactionColumn active={active} />
+      <ReactionGrid active={active} position="end" />
     </main>
   );
 }
