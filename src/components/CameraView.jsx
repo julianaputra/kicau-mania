@@ -8,7 +8,7 @@ import { MIRROR_VIDEO } from '../utils/constants.js';
 import PermissionGate from './PermissionGate.jsx';
 import DebugPanel from './DebugPanel.jsx';
 
-const isDev = import.meta.env.DEV;
+const isDev = true;
 
 export default function CameraView({ onActiveChange, active }) {
   const videoRef = useRef(null);
