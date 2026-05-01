@@ -2,8 +2,8 @@
 export const MOUTH_COVER_THRESHOLD = 0.22;        // ~22% jarak normal dari mulut
 export const LIP_BBOX_PAD = 0.10;                 // padding bbox bibir besar
 export const HOMPIMPA_WINDOW_MS = 1200;
-export const HOMPIMPA_MIN_RANGE = 0.10;           // rentang horizontal min (10% — di atas noise floor MediaPipe)
-export const HOMPIMPA_MIN_VELOCITY = 0.20;        // kecepatan rata-rata min (unit/detik)
+export const HOMPIMPA_MIN_RANGE = 0.07;           // rentang horizontal min (7% — sedikit di atas noise floor)
+export const HOMPIMPA_MIN_VELOCITY = 0.13;        // kecepatan rata-rata min (unit/detik)
 export const STATE_DEBOUNCE_MS = 400;             // sedikit lebih panjang supaya stabil
 
 // Model URLs

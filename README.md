@@ -52,8 +52,8 @@ Threshold deteksi ada di `src/utils/constants.js`:
 | `MOUTH_COVER_THRESHOLD` | `0.22` | Jarak max telapak ke bibir (ternormalisasi) |
 | `LIP_BBOX_PAD` | `0.10` | Padding bbox bibir untuk overlap test |
 | `HOMPIMPA_WINDOW_MS` | `1200` | Window deteksi gerakan |
-| `HOMPIMPA_MIN_RANGE` | `0.10` | Min rentang horizontal (10% — di atas noise floor) |
-| `HOMPIMPA_MIN_VELOCITY` | `0.20` | Min kecepatan rata-rata berdasarkan path length |
+| `HOMPIMPA_MIN_RANGE` | `0.07` | Min rentang horizontal (7% lebar frame) |
+| `HOMPIMPA_MIN_VELOCITY` | `0.13` | Min kecepatan rata-rata berdasarkan path length |
 | `STATE_DEBOUNCE_MS` | `400` | Debounce sebelum sembunyikan media |
 | `MIRROR_VIDEO` | `true` | Video di-mirror di UI (CSS only) |
 
